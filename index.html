@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECODHONOZ - O maior ecossistema comunitário do Brasil</title>
+    <meta name="description" content="ECODHONOZ: Um clube de vantagens e benefícios comunitário no Jardim Paraíso. Transformando o bairro em referência nacional em inovação e sustentabilidade.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="ECODHONOZ - O maior ecossistema comunitário do Brasil">
+    <meta property="og:description" content="Clube de vantagens, benefícios comunitários e projetos de transformação no Jardim Paraíso. Junte-se a nós!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.ecodhonoz.com.br/">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            --bg-dark: #0d0d0d;
+            --bg-medium: #141414;
+            --bg-light: #1f1f1f;
+            --text-white: #ffffff;
+            --text-gray: #cccccc;
+            --gold-light: #D4AF37;
+            --gold-dark: #C8A84B;
+            --gold-gradient: linear-gradient(135deg, #D4AF37 0%, #C8A84B 50%, #997A2E 100%);
+            --gold-glow: 0 0 15px rgba(212, 175, 55, 0.4);
+            --transition: all 0.7s ease-out;
+            --font-main: 'DM Sans', sans-serif;
+            --font-title: 'Cormorant Garamond', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.85;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-title);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin: 0 auto 1rem auto;
+            display: table;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            border-left: 3px solid var(--gold-dark);
+            padding-left: 15px;
+            text-align: left;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            letter-spacing: 0.04em;
+        }
+
+        p {
+            color: var(--text-gray);
+            margin-bottom: 1.6em;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-family: var(--font-main);
+            font-weight: 500;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+        }
+
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: var(--bg-dark);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-gold:hover {
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+            transform: translateY(-3px);
+            color: var(--bg-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold-light);
+            border: 2px solid var(--gold-light);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold-gradient);
+            color: var(--bg-dark);
+            border-color: transparent;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        header.scrolled {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            padding: 15px 5%;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: screen;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.2));
+            transition: var(--transition);
+        }
+
+        .logo:hover img {
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.5));
+            transform: scale(1.02);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links li a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            color: var(--gold-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 5% 50px;
+            text-align: center;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1a1a1a 0%, var(--bg-dark) 70%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        #particles-js {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-tagline {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 4px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--gold-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-white);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 20px 30px;
+            border-radius: 4px;
+            backdrop-filter: blur(5px);
+            min-width: 200px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-family: var(--font-title);
+            font-weight: 700;
+            color: var(--gold-light);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .stat-number span {
+            font-size: 1.5rem;
+            margin-left: 5px;
+        }
+
+        .stat-text {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 5%;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .bg-medium {
+            background-color: var(--bg-medium);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Icons */
+        i.ph {
+            stroke-width: 1.5px;
+        }
+
+        /* Quem Somos */
+        .about-text {
+            text-align: center;
+            font-size: 1.1rem;
+            max-width: 900px;
+            margin: 0 auto 50px;
+            font-style: italic;
+            position: relative;
+            padding: 0 40px;
+        }
+
+        .about-text::before, .about-text::after {
+            content: '"';
+            font-size: 4rem;
+            color: rgba(212, 175, 55, 0.2);
+            position: absolute;
+            font-family: var(--font-title);
+        }
+
+        .about-text::before { top: -20px; left: 0; }
+        .about-text::after { bottom: -40px; right: 0; }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .pillar-card {
+            background: var(--bg-dark);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 48px 36px;
+            border-radius: 4px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: var(--gold-gradient);
+            transform: scaleX(0);
+            transition: var(--transition);
+            transform-origin: left;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .pillar-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .pillar-icon {
+            font-size: 3rem;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+        }
+
+        .pillar-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--text-white);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(200, 168, 75, 0.05) 100%);
+            border: 1px solid var(--gold-light);
+            padding: 30px;
+            border-radius: 4px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .highlight-box p {
+            color: var(--gold-light);
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* Vantagens - Accordion */
+        .accordion {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            background: var(--bg-dark);
+        }
+
+        .accordion-header {
+            width: 100%;
+            text-align: left;
+            padding: 20px 30px;
+            background: transparent;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            font-family: var(--font-main);
+        }
+
+        .accordion-header:hover {
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .accordion-header .icon-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .accordion-header .icon-title i {
+            color: var(--gold-light);
+            font-size: 1.3rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .accordion-icon {
+            transition: var(--transition);
+        }
+
+        .accordion-item.active .accordion-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+            color: var(--gold-light);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: var(--bg-medium);
+        }
+
+        .accordion-body {
+            padding: 30px 36px;
+            color: var(--text-gray);
+        }
+        
+        .accordion-body strong {
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+
+        /* Programação Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: var(--gold-gradient);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 50%;
+            padding: 0 40px;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: var(--bg-dark);
+            border: 2px solid var(--gold-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--gold-light);
+            z-index: 2;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            font-family: var(--font-title);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot { right: -20px; }
+        .timeline-item:nth-child(even) .timeline-dot { left: -20px; }
+
+        .timeline-content {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            border-color: var(--gold-light);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transform: translateY(-5px);
+        }
+
+        .timeline-content h3 {
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        /* Mutirão Steps */
+        .alert-box {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid var(--gold-light);
+            padding: 20px;
+            margin-bottom: 40px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .alert-box strong {
+            color: #ff4757;
+            font-weight: 500;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .step-card {
+            background: var(--bg-medium);
+            padding: 30px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .step-card:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            background: var(--bg-light);
+        }
+
+        .step-number {
+            font-size: 1.5rem;
+            font-family: var(--font-title);
+            font-weight: 700;
+            color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.1);
+            width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            color: var(--text-white);
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        .route-info {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+
+        /* Video & Social */
+        .media-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 4px;
+            border: 2px solid var(--gold-light);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: #000;
+        }
+
+        .video-container video, .video-container iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+        }
+
+        .social-content {
+            text-align: left;
+        }
+
+        .social-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .social-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-social {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            padding: 15px 30px;
+            border-radius: 4px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-insta {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: #fff;
+        }
+        .btn-insta:hover { transform: scale(1.02); color:#fff; box-shadow: 0 5px 15px rgba(220, 39, 67, 0.4); }
+
+        .btn-wpp {
+            background: #25D366;
+            color: #fff;
+        }
+        .btn-wpp:hover { transform: scale(1.02); color:#fff; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); }
+
+        /* Partner Box */
+        .partner-box {
+            background: linear-gradient(rgba(13,13,13,0.9), rgba(13,13,13,0.9)), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+CjxwYXRoIGQ9Ik0wIDBoNDB2NDBIMHoiIGZpbGw9Im5vbmUiLz4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0icmdiYSgyMTIsIDE3NSwgNTUsIDAuMykiLz4KPC9zdmc+');
+            border: 1px solid var(--gold-light);
+            border-radius: 4px;
+            padding: 72px 48px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .partner-box h2 {
+            font-size: 2.5rem;
+            color: var(--gold-light);
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .contact-icon {
+            width: 50px; height: 50px;
+            border-radius: 4px;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-light);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .contact-item h4 { margin-bottom: 5px; color: var(--text-white); }
+        .contact-item p, .contact-item a { color: var(--text-gray); text-decoration: none; transition: var(--transition); }
+        .contact-item a:hover { color: var(--gold-light); }
+
+        .contact-form {
+            background: var(--bg-light);
+            padding: 48px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background: var(--bg-dark);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            color: var(--text-white);
+            font-family: var(--font-main);
+            transition: var(--transition);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold-light);
+            box-shadow: 0 0 10px rgba(212,175,55,0.2);
+        }
+        textarea.form-control { resize: vertical; min-height: 120px; }
+
+        /* Map */
+        .map-container {
+            width: 100%; height: 400px;
+            border-radius: 4px; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-top: 50px;
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 60px 5% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-about .logo { margin-bottom: 20px; }
+        .footer-about .logo img { height: 80px; }
+        .footer-about p { max-width: 400px; font-size: 0.95rem; }
+
+        .footer-links h4 { color: var(--text-white); margin-bottom: 20px; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a {
+            color: var(--text-gray); text-decoration: none; transition: var(--transition);
+        }
+        .footer-links a:hover { color: var(--gold-light); padding-left: 5px; }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.85rem;
+            color: #888;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.7s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3rem; }
+            .media-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+            .timeline::before { left: 30px; }
+            .timeline-item { width: 100%; padding-left: 80px; padding-right: 0; text-align: left !important; }
+            .timeline-item:nth-child(even), .timeline-item:nth-child(odd) { left: 0; }
+            .timeline-item:nth-child(odd) .timeline-dot, .timeline-item:nth-child(even) .timeline-dot { left: 10px; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 100px 20px; }
+            .menu-toggle { display: block; }
+            nav {
+                position: absolute; top: 100%; left: 0; width: 100%;
+                background: var(--bg-dark);
+                flex-direction: column; padding: 20px;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path 0.4s ease-in-out;
+            }
+            nav.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+            .nav-links { flex-direction: column; width: 100%; text-align: center; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-btns { flex-direction: column; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <a href="#" class="logo">
+            <img src="logo.jpeg" alt="ECODHONOZ Logo">
+        </a>
+        
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="ph ph-list"></i>
+        </div>
+
+        <nav id="nav-menu">
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#quem-somos">Quem Somos</a></li>
+                <li><a href="#vantagens">Vantagens</a></li>
+                <li><a href="#programacao">Programação</a></li>
+                <li><a href="#mutirao">Mutirão</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <a href="#vantagens" class="btn btn-gold">Quero me Associar</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <canvas id="particles-js"></canvas>
+        <div class="hero-content">
+            <span class="hero-tagline reveal">Jardim Paraíso, Joinville – SC</span>
+            <h1 class="reveal">O Jardim Paraíso agora tem <span class="gold-text">DHONOZ</span> — Donos!</h1>
+            <p class="reveal">O Jardim Paraíso agora é seu. Criamos um ecossistema para fortalecer nossa economia e o nosso convívio. Uma iniciativa para transformar o bairro em referência de segurança e educação. Faça parte dessa mudança.</p>
+            
+            <div class="hero-btns reveal">
+                <a href="#quem-somos" class="btn btn-gold">Conheça o Projeto</a>
+                <a href="https://wa.me/5547996359749" target="_blank" class="btn btn-outline"><i class="ph ph-whatsapp-logo"></i> Falar no WhatsApp</a>
+            </div>
+
+            <div class="stats-container reveal">
+                <div class="stat-box">
+                    <div class="stat-number" data-target="30">0<span>+</span></div>
+                    <div class="stat-text">Vantagens</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" data-target="10">0<span>+</span></div>
+                    <div class="stat-text">Projetos</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" data-target="1">0</div>
+                    <div class="stat-text">Bairro Transformado</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quem Somos -->
+    <section id="quem-somos" class="bg-medium">
+        <div class="container">
+            <h2 class="section-title reveal">Uma nova era para o Jardim Paraíso</h2>
+            
+            <p class="about-text reveal">
+                A DHONOZ chegou ao Jardim Paraíso. O ECODHONOZ nasce como uma transformação coletiva. Mais que um projeto, somos um clube de benefícios práticos. Comércios locais ganham força. Órgãos públicos viram aliados. Moradores assumem o papel de agentes de mudança. Nosso foco é claro. Queremos fazer do nosso bairro um exemplo de inovação e segurança para o Brasil.
+            </p>
+
+            <div class="pillars-grid">
+                <div class="pillar-card reveal">
+                    <i class="ph ph-recycle pillar-icon"></i>
+                    <h3>Logística Reversa</h3>
+                    <p>Gestão inteligente de resíduos. Transformamos lixo em recursos práticos para a nossa comunidade.</p>
+                </div>
+                <div class="pillar-card reveal">
+                    <i class="ph ph-arrows-clockwise pillar-icon"></i>
+                    <h3>Economia Circular</h3>
+                    <p>Fomentamos o comércio local. Mantemos a riqueza girando dentro do nosso próprio bairro.</p>
+                </div>
+                <div class="pillar-card reveal">
+                    <i class="ph ph-cpu pillar-icon"></i>
+                    <h3>Inovação e Tecnologia</h3>
+                    <p>Aplicamos soluções modernas para facilitar o dia a dia e conectar moradores e parceiros.</p>
+                </div>
+                <div class="pillar-card reveal">
+                    <i class="ph ph-leaf pillar-icon"></i>
+                    <h3>Sustentabilidade</h3>
+                    <p>Ações práticas que preservam o meio ambiente e melhoram diretamente a nossa qualidade de vida.</p>
+                </div>
+                <div class="pillar-card reveal">
+                    <i class="ph ph-piggy-bank pillar-icon"></i>
+                    <h3>Educação Financeira</h3>
+                    <p>Capacitamos famílias e empreendedores. Queremos que você prospere com consciência.</p>
+                </div>
+                <div class="pillar-card reveal">
+                    <i class="ph ph-handshake pillar-icon"></i>
+                    <h3>Inclusão Social</h3>
+                    <p>Criamos oportunidades iguais e projetos que abraçam todas as famílias do Jardim Paraíso.</p>
+                </div>
+            </div>
+
+            <div class="highlight-box reveal">
+                <p>O ECODHONOZ está só começando — e o protagonista dessa história é VOCÊ.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vantagens -->
+    <section id="vantagens">
+        <div class="container">
+            <h2 class="section-title reveal">Dezenas de vantagens reais</h2>
+            <p class="section-subtitle reveal">Tudo pensado para melhorar a infraestrutura, a segurança e o bem-estar do seu lar. Sem carência.</p>
+
+            <div class="accordion reveal">
+                <!-- Item 1 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <div class="icon-title">
+                            <i class="ph ph-drop"></i> Água e Saneamento
+                        </div>
+                        <i class="ph ph-caret-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>Resolvemos o esgoto da sua casa de ponta a ponta. Entregamos plantas na nuvem e filmagem do antes e depois. Instalamos bloqueadores de ar e filtros externos para gerar economia real na sua conta. Também oferecemos serviços de caça-vazamentos, cisternas e pressurizadores. Tudo sem dor de cabeça.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <div class="icon-title">
+                            <i class="ph ph-lightning"></i> Energia e Segurança
+                        </div>
+                        <i class="ph ph-caret-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>Instalamos dispositivos DR para proteger sua rede elétrica contra curtos. Padronizamos postes e implementamos cercas eletrônicas seguras. Além disso, você ganha <strong>desconto de até 15% na fatura de energia elétrica</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <div class="icon-title">
+                            <i class="ph ph-house"></i> Infraestrutura Residencial
+                        </div>
+                        <i class="ph ph-caret-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>Entregamos lixeiras novas e padronizadas. Deixamos a numeração da sua casa perfeitamente clara. Fornecemos caixas de correio padrão e instalamos campainhas modernas (com fio ou inteligentes).</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <div class="icon-title">
+                            <i class="ph ph-person-simple-walk"></i> Calçadas e Mobilidade
+                        </div>
+                        <i class="ph ph-caret-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>Construímos calçadas com piso tátil e rebaixos adequados. As ruas ganham placas legíveis com nome e CEP. Criamos pistas de caminhada com pontos de hidratação. Implementamos faixas de pedestre elevadas em parceria com a Prefeitura.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 5 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <div class="icon-title">
+                            <i class="ph ph-paw-print"></i> Pets e Animais
+                        </div>
+                        <i class="ph ph-caret-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>Construímos um Parcão exclusivo e cercado para cães de todos os portes. Facilitamos a castração em parceria com clínicas. Oferecemos chipagem completa para segurança. Se você adota um animal de rua, ganha descontos em rações e veterinários.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 6 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <div class="icon-title">
+                            <i class="ph ph-trophy"></i> Clube de Pontos — Loja
+                        </div>
+                        <i class="ph ph-caret-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>A cada compra ou evento que você participa, você ganha DCOINZ. Use nosso aplicativo exclusivo ECODHONOZ para trocar seus pontos. Você pode resgatar eletrodomésticos, ferramentas, ingressos, roupas e cursos.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 7 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <div class="icon-title">
+                            <i class="ph ph-info"></i> Informação e Serviços
+                        </div>
+                        <i class="ph ph-caret-down accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>Acesse nosso balcão unificado para consultar serviços essenciais do bairro, como escolas, postos de saúde, Procon e bancos. Além disso, participe das nossas Lojas Conceito mensais com produtos de marca por agendamento.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="text-align: center; margin-top: 50px;">
+                <a href="https://wa.me/5547996359749" target="_blank" class="btn btn-gold reveal">Quero me Associar Agora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programação 2026 -->
+    <section id="programacao" class="bg-medium">
+        <div class="container">
+            <h2 class="section-title reveal">Programação 2026</h2>
+            <p class="section-subtitle reveal">Um roteiro de transformação real, da Rua Puppis à Rua Draco.</p>
+
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">1</div>
+                    <div class="timeline-content">
+                        <h3>Mutirão de Limpeza</h3>
+                        <p>O maior mutirão já visto aqui. Limpeza de fios, recolhimento de entulhos e roçadas de terrenos abandonados. Atuamos em parceria forte com a Prefeitura, 62 BI, Bombeiros e Celesc.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">2</div>
+                    <div class="timeline-content">
+                        <h3>Censo Sócio-Econômico</h3>
+                        <p>Mapeamento real de quem somos. Contamos ruas, árvores e detalhamos cada necessidade das famílias. No fim, realizamos uma Exposição Audiovisual aberta ao público com a maquete do bairro.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">3</div>
+                    <div class="timeline-content">
+                        <h3>Prêmio Empresa Amiga</h3>
+                        <p>Valorizamos quem trabalha certo. É nossa premiação anual para comércios, órgãos e ONGs que fazem a diferença. Tudo culmina em um jantar empresarial inédito de gala.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">4</div>
+                    <div class="timeline-content">
+                        <h3>Aprender a Empreender</h3>
+                        <p>Jovens do 3º ano do Ensino Médio vivenciam a rotina real de uma empresa, inspirados no formato "O Aprendiz". Ao final, a equipe vencedora sai efetivada como colaboradora.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">5</div>
+                    <div class="timeline-content">
+                        <h3>Mutirão da Cidadania</h3>
+                        <p>Todos os serviços burocráticos de graça. RG, título de eleitor, currículos, INSS, FGTS e orientações da Defensoria Pública. Resolvidos num só lugar.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">6</div>
+                    <div class="timeline-content">
+                        <h3>Multa Solidária</h3>
+                        <p>Nossos agentes orientam, não punem. Infrações leves resultam em uma abordagem educativa. O morador decide pagar uma multa voluntária doando pontos para uma instituição de caridade.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">7</div>
+                    <div class="timeline-content">
+                        <h3>Adequação Residencial</h3>
+                        <p>Um esquema contínuo de obras residenciais de alto impacto. Focamos em rede de esgoto, hidrômetros, filtros e cisternas, passando por cada lar do bairro.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mutirão -->
+    <section id="mutirao">
+        <div class="container">
+            <h2 class="section-title reveal">Passo a passo do Mutirão</h2>
+            
+            <div class="alert-box reveal">
+                <i class="ph ph-warning" style="color: #ff4757; font-size: 1.5rem; margin-right: 10px;"></i>
+                <strong>ATENÇÃO: Todo mutirão é 100% GRATUITO.</strong> Ninguém tem autorização para cobrar valores em nome da DHONOZ. A única contribuição voluntária é a compra da camisa do evento.
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card reveal">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Chame no WhatsApp:<br><strong>(47) 99635-9749</strong>.</div>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Preencha o formulário de serviços precisos para o seu imóvel.</div>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Separe todos os materiais indicados pela nossa equipe.</div>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">4</div>
+                    <div class="step-text">Deixe um responsável em casa para acompanhar as obras em segurança.</div>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">5</div>
+                    <div class="step-text">Fique atento aos avisos do nosso carro de som no seu bairro.</div>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">6</div>
+                    <div class="step-text">Se for voluntário, use sempre EPI básico (sapato, luvas e óculos).</div>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">7</div>
+                    <div class="step-text">Mantenha crianças e pets totalmente seguros durante a movimentação.</div>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">8</div>
+                    <div class="step-text">Qualquer dúvida, fale rápido conosco no WhatsApp.</div>
+                </div>
+            </div>
+
+            <div class="route-info reveal">
+                <i class="ph ph-map-pin"></i> Roteiro de ação: Sempre da <strong>Rua Puppis</strong> até a <strong>Rua Draco</strong>.
+            </div>
+        </div>
+    </section>
+
+    <!-- Redes Sociais & Parceiros -->
+    <section id="redes" class="bg-medium">
+        <div class="container">
+            <div class="media-grid">
+                <div class="video-section reveal">
+                    <h3 style="margin-bottom: 20px; color: var(--gold-light); text-align: center; font-family: var(--font-title);">Conheça o ECODHONOZ</h3>
+                    <div class="video-container">
+                        <video controls poster="https://via.placeholder.com/800x450/0d0d0d/C8A84B?text=V%C3%ADdeo+Institucional+ECODHONOZ">
+                            <source src="video-institucional.mp4" type="video/mp4">
+                            Seu navegador não suporta vídeos.
+                        </video>
+                    </div>
+                </div>
+                
+                <div class="social-content reveal">
+                    <h3 style="font-family: var(--font-title);">Acompanhe tudo em <span class="gold-text">tempo real!</span></h3>
+                    <p>Siga nossas redes e participe das campanhas em andamento. O futuro do bairro começa agora, e começa com você.</p>
+                    
+                    <div class="social-btns">
+                        <a href="https://instagram.com/dhonoz2024" target="_blank" class="btn-social btn-insta">
+                            <i class="ph ph-instagram-logo"></i> Siga @dhonoz2024 no Instagram
+                        </a>
+                        <a href="https://wa.me/5547996359749" target="_blank" class="btn-social btn-wpp">
+                            <i class="ph ph-whatsapp-logo"></i> (47) 99635-9749
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="partner-box reveal" style="margin-top: 80px;">
+                <h2 class="section-title" style="margin: 0 auto; text-align: center; border-left: none; padding-left: 0;">Seu comércio pode fazer parte</h2>
+                <p style="font-size: 1.1rem; max-width: 700px; margin: 20px auto 30px; color: var(--text-white);">
+                    Empresas locais podem ser parceiras oficiais. Ganhe visibilidade, fidelize clientes por pontos e participe do Prêmio Empresa Amiga do Bairro.
+                </p>
+                <a href="https://wa.me/5547996359749" target="_blank" class="btn btn-gold" style="font-size: 1.1rem; padding: 15px 40px;">Quero ser Parceiro</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+        <div class="container">
+            <h2 class="section-title reveal">Fale Conosco</h2>
+            <p class="section-subtitle reveal">Estamos prontos para atender você. Tire dúvidas, associe-se ou torne-se um parceiro de negócio hoje mesmo.</p>
+
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="ph ph-whatsapp-logo"></i></div>
+                        <div>
+                            <h4 style="font-family: var(--font-title); font-size: 1.4rem;">WhatsApp</h4>
+                            <a href="https://wa.me/5547996359749" target="_blank">(47) 99635-9749</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="ph ph-instagram-logo"></i></div>
+                        <div>
+                            <h4 style="font-family: var(--font-title); font-size: 1.4rem;">Instagram</h4>
+                            <a href="https://instagram.com/dhonoz2024" target="_blank">@dhonoz2024</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="ph ph-globe"></i></div>
+                        <div>
+                            <h4 style="font-family: var(--font-title); font-size: 1.4rem;">Holding</h4>
+                            <a href="http://www.dhonoz.com.br" target="_blank">www.dhonoz.com.br</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="ph ph-map-pin"></i></div>
+                        <div>
+                            <h4 style="font-family: var(--font-title); font-size: 1.4rem;">Localização</h4>
+                            <p>Jardim Paraíso, Joinville – SC</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form reveal">
+                    <form onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Seu Nome Completo" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" class="form-control" placeholder="Seu Telefone ou WhatsApp" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Escreva sua mensagem aqui..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-gold" style="width: 100%;">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="map-container reveal">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28623.518671607595!2d-48.8354924!3d-26.2483863!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94deaebe8717c385%3A0xe5a1b32d56a3199c!2sJardim%20Para%C3%ADso%2C%20Joinville%20-%20SC!5e0!3m2!1spt-BR!2sbr!4v1715100000000!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo">
+                        <img src="logo.jpeg" alt="ECODHONOZ Logo">
+                    </a>
+                    <p style="margin-top: 20px;">O ECODHONOZ é um projeto da DHONOZ PARTICIPAÇÕES LTDA. Nosso objetivo é posicionar o Jardim Paraíso como referência em inovação e bem-estar coletivo.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 style="font-family: var(--font-title); font-size: 1.4rem;">Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#quem-somos">Quem Somos</a></li>
+                        <li><a href="#vantagens">Vantagens e Benefícios</a></li>
+                        <li><a href="#programacao">Programação 2026</a></li>
+                        <li><a href="#mutirao">Mutirão</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4 style="font-family: var(--font-title); font-size: 1.4rem;">Conecte-se</h4>
+                    <ul>
+                        <li><a href="https://wa.me/5547996359749" target="_blank"><i class="ph ph-whatsapp-logo"></i> WhatsApp</a></li>
+                        <li><a href="https://instagram.com/dhonoz2024" target="_blank"><i class="ph ph-instagram-logo"></i> Instagram</a></li>
+                        <li><a href="http://www.dhonoz.com.br" target="_blank"><i class="ph ph-globe"></i> www.dhonoz.com.br</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Somos todos DHONOZ — somos todos donos.</p>
+                <p>&copy; 2026 ECODHONOZ — Dhonoz Participações Ltda. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu
+        const menuToggle = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if(navMenu.classList.contains('active')) {
+                icon.classList.remove('ph-list');
+                icon.classList.add('ph-x');
+            } else {
+                icon.classList.remove('ph-x');
+                icon.classList.add('ph-list');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuToggle.querySelector('i').classList.replace('ph-x', 'ph-list');
+            });
+        });
+
+        // Accordion
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                const content = item.querySelector('.accordion-content');
+                
+                // Close all others
+                document.querySelectorAll('.accordion-item').forEach(otherItem => {
+                    if(otherItem !== item) {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.accordion-content').style.maxHeight = null;
+                    }
+                });
+
+                // Toggle current
+                item.classList.toggle('active');
+                if (item.classList.contains('active')) {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                } else {
+                    content.style.maxHeight = null;
+                }
+            });
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        // Number Counter Animation
+        const counters = document.querySelectorAll('.stat-number');
+        let hasAnimated = false;
+        
+        function animateCounters() {
+            if(hasAnimated) return;
+            const statsSection = document.querySelector('.stats-container');
+            if(!statsSection) return;
+            
+            const position = statsSection.getBoundingClientRect().top;
+            if(position < window.innerHeight) {
+                hasAnimated = true;
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const duration = 2000; // 2 seconds
+                    const increment = target / (duration / 16); // 60fps
+                    let current = 0;
+                    
+                    const updateCounter = () => {
+                        current += increment;
+                        if(current < target) {
+                            counter.childNodes[0].nodeValue = Math.ceil(current);
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.childNodes[0].nodeValue = target;
+                        }
+                    };
+                    updateCounter();
+                });
+            }
+        }
+        window.addEventListener('scroll', animateCounters);
+        setTimeout(animateCounters, 500); // Check on load too
+
+        // Simple Particle System for Hero
+        const canvas = document.getElementById('particles-js');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray;
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 1) - 0.5;
+                let directionY = (Math.random() * 1) - 0.5;
+                let color = 'rgba(212, 175, 55, ' + (Math.random() * 0.5 + 0.1) + ')'; // Gold
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+        }
+
+        window.addEventListener('resize',
+            function() {
+                canvas.width = innerWidth;
+                canvas.height = innerHeight;
+                initParticles();
+            }
+        );
+
+        initParticles();
+        animateParticles();
+
+    </script>
+</body>
+</html>
